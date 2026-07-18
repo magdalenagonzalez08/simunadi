@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulacros - Identificaci&oacute;n Criminal</title>
+<link rel="stylesheet" href="css/styles.css">
+<style>
+body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: 'Atkinson Hyperlegible', 'Lexend', 'Inter', sans-serif; }
+.app-header { background: var(--accent); color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.app-header h1 { font-size: 22px; font-weight: 600; margin: 0; }
+.app-header p { margin: 0; font-size: 14px; opacity: 0.9; }
+.theme-row { display: flex; gap: 6px; }
+.theme-row button { padding: 5px 12px; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #fff; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.theme-row button.active { background: rgba(255,255,255,0.2); border-color: #fff; }
+#moduleContent { max-width: 960px; margin: 0 auto; padding: 28px 20px; min-height: calc(100vh - 80px); }
+.simulacro-card { transition: 0.2s; border: 1px solid var(--border); }
+.simulacro-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+.simulacro-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
+@media (max-width: 600px) {
+  .app-header { flex-direction: column; text-align: center; }
+  .theme-row { margin-top: 4px; }
+  #moduleContent { padding: 16px 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div>
+    <h1>Simulacros de Examen</h1>
+    <p>Identificaci&oacute;n Criminal &mdash; 300 preguntas</p>
+  </div>
+  <div class="theme-row">
+    <button class="theme-btn active" onclick="setTheme('light')">Claro</button>
+    <button class="theme-btn" onclick="setTheme('dark')">Oscuro</button>
+    <button class="theme-btn" onclick="setTheme('study')">Estudio</button>
+  </div>
+</div>
+
+<div id="moduleContent">
+  <h2>Cargando...</h2>
+  <p style="color:var(--text-secondary);">El sistema est&aacute; cargando las preguntas. Esto puede tomar unos segundos.</p>
+</div>
+
+<script src="js/preguntas.js"></script>
+<script src="js/simulacros.js"></script>
+</body>
+</html>
